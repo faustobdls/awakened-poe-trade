@@ -6,14 +6,14 @@ export type UiLanguage = "game" | "en" | "pt-BR";
 
 export interface AddonConfig {
   uiLanguage: UiLanguage;
-  campaign: { enabled: boolean; scale: number; showList: boolean };
+  campaign: { enabled: boolean; scale: number };
   playtime: { enabled: boolean; scale: number; showAge: boolean };
   deaths: { enabled: boolean; scale: number; character: string };
 }
 
 export const defaultAddonConfig = (): AddonConfig => ({
   uiLanguage: "game",
-  campaign: { enabled: true, scale: 1, showList: true },
+  campaign: { enabled: true, scale: 1 },
   playtime: { enabled: true, scale: 1, showAge: true },
   deaths: { enabled: true, scale: 1, character: "" },
 });

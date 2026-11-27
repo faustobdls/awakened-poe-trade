@@ -7,64 +7,101 @@
     :hideable="false"
   >
     <div
-      class="widget-default-style px-2 py-1 text-gray-100 leading-5"
-      :style="{ background: 'rgba(10, 10, 10, 0.85)', zoom: settings.scale }"
+      class="widget-default-style p-2"
+      :style="{
+        width: '24rem',
+        maxHeight: '60vh',
+        overflowY: 'auto',
+        background: 'rgba(10, 10, 10, 0.85)',
+        zoom: settings.scale,
+      }"
     >
-      <div v-if="area">
-        <div class="flex justify-between gap-x-4">
-          <span class="text-gray-500">{{ actLabel(area.act) }}</span>
-          <span class="font-mono text-gray-500">
-            {{ t("campaign.level") }} {{ areaLevel }}
-          </span>
-        </div>
-        <div class="font-bold">
-          {{ area.name }}
-          <span v-if="area.boss" :title="t('campaign.boss')">&#9733;</span>
-        </div>
-        <div v-if="next" class="text-sm">
-          <span class="text-gray-500">{{ t("campaign.next") }}</span>
-          {{ next.name }}
-          <span class="text-gray-500"
-            >({{ t("campaign.level") }} {{ next.level }})</span
-          >
-        </div>
-        <div v-if="exits.length" class="text-xs text-gray-500">
-          {{ t("campaign.exits") }}: {{ exits.join(", ") }}
-        </div>
+      <div class="text-gray-100 font-bold leading-5">
+        <span class="text-gray-500"
+          >{{ actLabel(visit.area.act) }} &middot;</span
+        >
+        {{ visit.area.name }}
+        <span class="text-gray-500 font-normal text-sm"
+          >({{ t("campaign.level") }} {{ visit.area.level }})</span
+        >
       </div>
-      <div v-else class="text-gray-500 text-sm">
-        {{ t("campaign.waiting") }}
+      <div v-if="elsewhere" class="text-gray-500 text-sm leading-4">
+        {{ t("campaign.now_in") }} {{ elsewhere }}
       </div>
 
-      <template v-if="settings.showList && area">
-        <hr class="my-1 border-gray-700" />
-        <div
-          v-for="zone in zones"
-          :key="zone.id"
-          class="text-xs flex gap-x-1"
-          :class="
-            zone.id === area.id
-              ? 'text-white font-bold'
-              : visited.has(zone.id)
-                ? 'text-gray-600'
-                : 'text-gray-400'
-          "
+      <ol class="mt-1">
+        <li
+          v-for="(step, n) in visit.steps"
+          :key="step.id"
+          class="cursor-pointer leading-5 mb-1"
+          @click="toggleTick(step.id)"
         >
-          <span class="w-3">{{ visited.has(zone.id) ? "&#10003;" : "" }}</span>
-          <span class="grow">{{ zone.name }}</span>
-          <span v-if="zone.waypoint" :title="t('campaign.waypoint')">W</span>
-          <span v-if="zone.boss">&#9733;</span>
-        </div>
-        <div class="flex justify-end text-xs text-gray-600">
+          <div
+            class="flex gap-x-2 items-start"
+            :class="ticks.has(step.id) ? 'opacity-40 line-through' : ''"
+          >
+            <span class="font-mono text-orange-400 w-4 text-right shrink-0">{{
+              n + 1
+            }}</span>
+            <span class="text-gray-100">
+              <template v-if="step.kind === 'waypoint'">
+                {{ t("campaign.step_waypoint") }}
+              </template>
+              <template v-else-if="step.kind === 'boss'">
+                {{ t("campaign.step_boss_before") }}
+                <span class="text-red-400">{{ t("campaign.step_boss") }}</span>
+              </template>
+              <template v-else-if="step.target">
+                {{ t("campaign.step_go") }}
+                <span class="text-blue-300">{{ step.target.name }}</span>
+                <span class="text-gray-500 text-sm"
+                  >({{ t("campaign.level") }} {{ step.target.level }})</span
+                >
+              </template>
+            </span>
+          </div>
+        </li>
+      </ol>
+
+      <div v-if="exits.length" class="text-gray-500 text-sm">
+        {{ t("campaign.exits") }}: {{ exits.join(", ") }}
+      </div>
+      <div v-if="next" class="text-gray-500 text-sm">
+        {{ t("campaign.next") }} {{ next.area.name }}
+      </div>
+
+      <div class="mt-1 flex items-center justify-between text-sm text-gray-500">
+        <span>
           <button
             class="hover:text-gray-300 px-1"
-            :title="t('campaign.reset_hint')"
-            @click="resetVisited"
+            :title="t('campaign.prev_title')"
+            @click="moveCursor(-1)"
           >
-            {{ t("campaign.reset") }}
+            &#9664;
           </button>
-        </div>
-      </template>
+          <span class="font-mono">{{ cursor + 1 }}/{{ routeLength }}</span>
+          <button
+            class="hover:text-gray-300 px-1"
+            :title="t('campaign.next_title')"
+            @click="moveCursor(1)"
+          >
+            &#9654;
+          </button>
+        </span>
+        <button
+          class="hover:text-gray-300"
+          :title="t('campaign.reset_title')"
+          @click="resetProgress"
+        >
+          {{ t("campaign.reset") }}
+        </button>
+      </div>
+      <div
+        class="text-gray-600 text-xs text-right"
+        title="Area data: RePoE-fork (Path of Exile 2 game data)"
+      >
+        {{ t("campaign.data_note") }}
+      </div>
     </div>
   </Widget>
 </template>
@@ -110,21 +147,32 @@ import { computed } from "vue";
 import Widget from "../overlay/Widget.vue";
 import { addonConfig } from "../addon/addon-access";
 import { at as t } from "../addon/addon-strings";
-import { actLabel, actZones, connectionNames, nextZone } from "./poe2-areas";
+import { actLabel, connectionNames } from "./poe2-areas";
 import {
-  resetVisited,
+  currentArea,
+  currentVisit,
+  cursor,
+  moveCursor,
+  nextVisit,
+  resetProgress,
+  routeLength,
   startCampaignTracking,
-  useCurrentArea,
-  visitedIds as visited,
+  ticks,
+  toggleTick,
 } from "./campaign-state";
 
 defineProps<{ config: CampaignWidget }>();
 
 const settings = computed(() => addonConfig().campaign);
-const { area, areaLevel } = useCurrentArea();
-const next = computed(() => (area.value ? nextZone(area.value) : undefined));
-const exits = computed(() => (area.value ? connectionNames(area.value) : []));
-const zones = computed(() => (area.value ? actZones(area.value.act) : []));
+// The route is never empty, so the visit always exists.
+const visit = computed(() => currentVisit.value!);
+const next = computed(() => nextVisit.value);
+const exits = computed(() => connectionNames(visit.value.area));
+// Shown when the guide was moved by hand and the game is somewhere else.
+const elsewhere = computed(() => {
+  const here = currentArea.value;
+  return here && here.id !== visit.value.area.id ? here.name : "";
+});
 
 startCampaignTracking();
 </script>

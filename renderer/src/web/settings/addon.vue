@@ -19,9 +19,6 @@
       t("settings.enabled")
     }}</ui-checkbox>
     <template v-if="addon.campaign.enabled">
-      <ui-checkbox class="mb-2" v-model="addon.campaign.showList">{{
-        t("settings.show_list")
-      }}</ui-checkbox>
       <div class="mb-4">
         <div class="mb-1">
           {{ t("settings.size") }}: {{ percent(addon.campaign.scale) }}

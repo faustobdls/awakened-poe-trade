@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parsePlaytimeLine } from "@/web/playtime/playtime-parse";
 import { parseDeathLine } from "@/web/deaths/deaths-parse";
+import { VISITS, findVisitIndex } from "@/web/campaign/campaign-route";
 import {
   actZones,
   findArea,
@@ -80,5 +81,29 @@ describe("addon: game log access", () => {
     cfg.playtime.enabled = false;
     cfg.deaths.enabled = false;
     expect(addonNeedsClientLog(cfg)).toBe(false);
+  });
+});
+
+describe("addon: PoE 2 route", () => {
+  it("has one visit per zone, in play order, with steps from the data", () => {
+    expect(VISITS.length).toBeGreaterThan(40);
+    const first = VISITS[0];
+    expect(first.area.name).toBe("The Riverbank");
+    // boss + "go to next zone"; the first zone has no waypoint
+    expect(first.steps.map((s) => s.kind)).toEqual(["boss", "go"]);
+    expect(first.steps[1].target?.name).toBe("Clearfell");
+    const clearfell = VISITS[findVisitIndex("g1_2")];
+    expect(clearfell.steps.map((s) => s.kind)).toContain("waypoint");
+  });
+
+  it("finds a zone's position by log id (case-insensitive)", () => {
+    expect(findVisitIndex("G1_1")).toBe(0);
+    expect(findVisitIndex("g1_1")).toBe(0);
+    expect(findVisitIndex("G1_town")).toBe(-1);
+  });
+
+  it("gives every step a unique id", () => {
+    const ids = VISITS.flatMap((v) => v.steps.map((s) => s.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
