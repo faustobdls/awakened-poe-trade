@@ -19,12 +19,12 @@ Upstreams (all MIT, see CREDITS.md):
 
 1. **Core** (`renderer/src/web/addon`, `deaths`, `playtime`, `campaign`, `settings/addon.vue`,
    `main/src/campaign`, `routes/*`): game-agnostic. Only talks to a small "game adapter".
-2. **Game adapter** (`addon/game-adapter.ts`): what differs per game: login-server pattern,
-   area-ID convention, route data source. PoE 1 and PoE 2 each fill one in.
-3. **Hooks**: a handful of small edits in upstream files (listed in `docs/HOOKS.md`, to write).
+2. **Per-game parts** stay in each fork: widgets, texts, campaign data (PoE 1 route from exile-leveling,
+   PoE 2 areas from game data). The login-server patterns for both games are in the core.
+3. **Hooks**: a handful of small edits in upstream files, listed in `poe-addon-core/docs/SYNC.md`.
    They are the only places that can conflict on a merge.
-4. **Sync**: per fork, `git fetch upstream && git rebase`/merge, then typecheck + lint.
-   A conflict means one hook needs a manual fix.
+4. **Sync**: `poe-addon-core/tools/sync-upstream.ps1` fetches, merges, updates the submodule and
+   runs typecheck + lint. A conflict means one hook needs a manual fix.
 
 Sharing the core between the two forks: once both forks worked, the real overlap was
 measured (parsers identical, state differing only by debug calls) and moved to the shared
