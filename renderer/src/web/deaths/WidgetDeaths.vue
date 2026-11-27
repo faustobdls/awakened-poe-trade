@@ -55,8 +55,8 @@ export default {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Widget from '../overlay/Widget.vue'
-import { addonConfig } from '../addon/addon-access'
-import { trackedName as name, trackedStats as stats, addDeath, resetDeaths } from './deaths-state'
+import { addonConfig } from '@/web/addon-core/src/access'
+import { trackedName as name, trackedStats as stats, addDeath, resetDeaths } from '@/web/addon-core/src/deaths-state'
 
 defineProps<{ config: DeathsWidget }>()
 

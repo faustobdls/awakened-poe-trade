@@ -43,8 +43,8 @@ import { usePoeninja } from '@/web/background/Prices'
 import { useLeagues } from '@/web/background/Leagues'
 import { handleLine } from '@/web/client-log/client-log'
 import { handleZoneLine } from '@/web/campaign/zone-tracker'
-import { handlePlaytimeLine } from '@/web/playtime/playtime-state'
-import { handleDeathLine } from '@/web/deaths/deaths-state'
+import { handlePlaytimeLine } from '@/web/addon-core/src/playtime-state'
+import { handleDeathLine } from '@/web/addon-core/src/deaths-state'
 
 type WMID = Widget['wmId']
 

@@ -62,7 +62,7 @@ import { defineComponent, computed } from 'vue'
 import { useI18nNs } from '@/web/i18n'
 import UiCheckbox from '@/web/ui/UiCheckbox.vue'
 import { configProp } from './utils'
-import { SCALE_MIN, SCALE_MAX } from '@/web/addon/addon-config'
+import { SCALE_MIN, SCALE_MAX } from '@/web/addon-core/src/config'
 
 export default defineComponent({
   name: 'settings.addon',

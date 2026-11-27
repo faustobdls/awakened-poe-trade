@@ -1,11 +1,7 @@
 import { AppConfig } from '@/web/Config'
-import type { AddonConfig } from './addon-config'
+import { addonConfig } from '@/web/addon-core/src/access'
 
-export function addonConfig (): AddonConfig {
-  return AppConfig().addon
-}
-
-// Language the app UI is shown in.
+// Language the app UI is shown in (independent from the game language).
 export function effectiveUiLanguage (): string {
   const { uiLanguage } = addonConfig()
   return uiLanguage === 'game' ? AppConfig().language : uiLanguage

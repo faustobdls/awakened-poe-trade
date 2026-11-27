@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import { addonConfig } from '../addon/addon-access'
+import { addonConfig } from '@/web/addon-core/src/access'
 
 // Translation layer of the campaign helper.
 //

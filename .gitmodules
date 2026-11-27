@@ -1,0 +1,3 @@
+[submodule "renderer/src/web/addon-core"]
+	path = renderer/src/web/addon-core
+	url = https://github.com/faustobdls/poe-addon-core.git

@@ -57,9 +57,9 @@ export default {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Widget from '../overlay/Widget.vue'
-import { addonConfig } from '../addon/addon-access'
-import { formatClock, formatLong } from './playtime-parse'
-import { playedSeconds, ageSeconds, running, startPlaytimeClock } from './playtime-state'
+import { addonConfig } from '@/web/addon-core/src/access'
+import { formatClock, formatLong } from '@/web/addon-core/src/playtime-parse'
+import { playedSeconds, ageSeconds, running, startPlaytimeClock } from '@/web/addon-core/src/playtime-state'
 
 defineProps<{ config: PlaytimeWidget }>()
 

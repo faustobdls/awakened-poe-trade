@@ -6,7 +6,8 @@ import { standard } from '@vue/eslint-config-standard-with-typescript'
 standard[standard.length - 1].files = ['**/*.ts', '**/*.vue']
 
 export default defineConfigWithVueTs(
-  { ignores: ['src/*.d.ts'] },
+  // src/web/addon-core is the shared submodule (Prettier style), linted in its own repo
+  { ignores: ['src/*.d.ts', 'src/web/addon-core/**'] },
   pluginVue.configs['flat/base'],
   vueTsConfigs.strict,
   standard,

@@ -121,7 +121,7 @@ import {
   initCampaign, moveCursor, toggleTick, resetProgress
 } from './campaign-state'
 import { currentAreaId, currentZone } from './zone-tracker'
-import { addonConfig } from '../addon/addon-access'
+import { addonConfig } from '@/web/addon-core/src/access'
 import { startHelperLanguage, ui } from './helper-i18n'
 
 const props = defineProps<{ config: CampaignWidget }>()

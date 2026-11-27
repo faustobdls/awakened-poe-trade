@@ -4,7 +4,7 @@ import * as I18n from './web/i18n'
 import * as Data from './assets/data'
 import { initConfig, AppConfig } from './web/Config'
 import { Host } from './web/background/IPC'
-import { effectiveUiLanguage } from './web/addon/addon-access'
+import { effectiveUiLanguage } from './web/addon/addon-ui'
 
 ;(async function () {
   await initConfig()

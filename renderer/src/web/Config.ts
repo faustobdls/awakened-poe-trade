@@ -7,7 +7,7 @@ import type { StashSearchWidget } from './stash-search/widget'
 import type { ItemCheckWidget } from './item-check/widget'
 import type { ItemSearchWidget } from './item-search/widget'
 import { registry as widgetRegistry } from './overlay/widget-registry.js'
-import { type AddonConfig, defaultAddonConfig, ensureAddonConfig } from './addon/addon-config'
+import { type AddonConfig, defaultAddonConfig, ensureAddonConfig } from '@/web/addon-core/src/config'
 
 const _config = shallowRef<Config | null>(null)
 let _lastSavedConfig: Config | null = null
