@@ -101,7 +101,41 @@ async function fetchText (url: string): Promise<string> {
   }
 }
 
+/** Translation of the helper text: English phrase -> translated phrase, plus the widget's own labels. */
+export interface HelperDictionary {
+  ui: Record<string, string>
+  terms: Record<string, string>
+}
+
+const LANG_RE = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/
+const MAX_DICT_ENTRIES = 2000
+
+function stringMap (value: unknown): Record<string, string> | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
+  const entries = Object.entries(value)
+  if (entries.length > MAX_DICT_ENTRIES) return null
+  const clean: Record<string, string> = {}
+  for (const [k, v] of entries) {
+    if (typeof v !== 'string' || v.length > 500 || k.length > 500) return null
+    clean[k] = v
+  }
+  return clean
+}
+
+export function validateDictionary (value: unknown): HelperDictionary | null {
+  if (typeof value !== 'object' || value === null) return null
+  const o = value as Record<string, unknown>
+  const ui = stringMap(o.ui)
+  const terms = stringMap(o.terms)
+  return (ui && terms) ? { ui, terms } : null
+}
+
+function remoteDictionaryUrl (lang: string): string {
+  return new URL(`../i18n/${lang}.json`, `${REMOTE_BASE_URL}/`).toString()
+}
+
 export class CampaignData {
+  private readonly dictionaries = new Map<string, { at: number, value: HelperDictionary | null }>()
   private readonly cachePath = path.join(app.getPath('userData'), 'apt-data', 'campaign-cache.json')
   private pending: Promise<CampaignPayload> | null = null
   private result: CampaignPayload | null = null
@@ -137,6 +171,23 @@ export class CampaignData {
       if (valid) return { source: 'local', fetchedAt: null, ...valid }
     } catch {}
     return this.bundled()
+  }
+
+  /** Helper translation. Null when there is none: the renderer then shows English. */
+  async getDictionary (lang: string): Promise<HelperDictionary | null> {
+    if (!LANG_RE.test(lang)) return null
+    const hit = this.dictionaries.get(lang)
+    if (hit && Date.now() - hit.at < (hit.value ? CACHE_MAX_AGE_MS : 10 * 60 * 1000)) return hit.value
+    let value: HelperDictionary | null = null
+    try {
+      const text = sourceMode() === 'local'
+        ? await fs.readFile(path.join(localDir(), '..', 'i18n', `${lang}.json`), 'utf8')
+        : await fetchText(remoteDictionaryUrl(lang))
+      value = validateDictionary(JSON.parse(text))
+    } catch {}
+    // local files are being edited: do not keep them
+    if (sourceMode() !== 'local') this.dictionaries.set(lang, { at: Date.now(), value })
+    return value
   }
 
   private async readCache (): Promise<StoredData | null> {
@@ -191,8 +242,15 @@ export function addCampaignRoutes (server: Server): CampaignData {
   void app.whenReady().then(() => data.get())
 
   server.addListener('request', async (req, res) => {
-    if (req.method !== 'GET' || !req.url?.startsWith('/campaign/route')) return
+    if (req.method !== 'GET' || !req.url) return
     const url = new URL(req.url, 'http://localhost')
+    if (url.pathname === '/campaign/i18n') {
+      const dictionary = await data.getDictionary(url.searchParams.get('lang') ?? '')
+      res.setHeader('content-type', 'application/json')
+      res.end(JSON.stringify(dictionary ?? { ui: {}, terms: {} }))
+      return
+    }
+    if (url.pathname !== '/campaign/route') return
     const payload = await data.get({
       refresh: url.searchParams.get('refresh') === '1',
       bundledOnly: url.searchParams.get('source') === 'bundled'

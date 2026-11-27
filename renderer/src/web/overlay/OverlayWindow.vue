@@ -44,6 +44,7 @@ import { useLeagues } from '@/web/background/Leagues'
 import { handleLine } from '@/web/client-log/client-log'
 import { handleZoneLine } from '@/web/campaign/zone-tracker'
 import { handlePlaytimeLine } from '@/web/playtime/playtime-state'
+import { handleDeathLine } from '@/web/deaths/deaths-state'
 
 type WMID = Widget['wmId']
 
@@ -119,6 +120,7 @@ export default defineComponent({
         handleLine(line)
         handleZoneLine(line)
         handlePlaytimeLine(line)
+        handleDeathLine(line)
       }
     })
 

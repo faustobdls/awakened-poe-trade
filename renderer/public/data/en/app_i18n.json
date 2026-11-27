@@ -286,7 +286,22 @@
     "name": "Campaign guide"
   },
   "playtime": {
-    "name": "Play time"
+    "name": "Play time",
+    "played": "played",
+    "age": "age",
+    "paused": "paused",
+    "type_played": "type /played",
+    "type_age": "type /age",
+    "type_both": "type /played and /age in the game"
+  },
+  "deaths": {
+    "name": "Death counter",
+    "label": "deaths",
+    "waiting": "waiting for the first death or level-up",
+    "add": "Add one death",
+    "remove": "Remove one death",
+    "reset": "reset",
+    "reset_hint": "Set the counter to zero"
   },
   "item_search": {
     "name": "Item search",
@@ -360,7 +375,18 @@
     "restore_clipboard" :"Restore clipboard",
     "show_overlay_ready" :"Show a notification when the Overlay detects a PoE window",
     "debug_hotkeys": "Record all key presses",
-    "use_intl_site": "Force the English version of the site"
+    "use_intl_site": "Force the English version of the site",
+    "addon": "Helper & counters",
+    "addon_ui_language": "App interface language",
+    "addon_ui_language_game": "Same as the game language",
+    "addon_enabled": "Show on screen",
+    "addon_helper_language": "Helper language",
+    "addon_helper_language_hint": "Instructions only. Zone, boss and quest names stay as in the game.",
+    "addon_size": "Size",
+    "addon_show_age": "Show character age (/age)",
+    "addon_character": "Character name",
+    "addon_character_auto": "automatic",
+    "addon_character_hint": "Whose deaths are counted. Automatic uses the first character seen in the game log; set the name if you play in a party."
   },
   "price_check": {
     "name": "Price check",

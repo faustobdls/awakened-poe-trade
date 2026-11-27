@@ -11,6 +11,7 @@ import WidgetItemSearch from '../item-search/WidgetItemSearch.vue'
 import WidgetSettings from '../settings/SettingsWindow.vue'
 import WidgetCampaign from '../campaign/WidgetCampaign.vue'
 import WidgetPlaytime from '../playtime/WidgetPlaytime.vue'
+import WidgetDeaths from '../deaths/WidgetDeaths.vue'
 
 type WidgetComponent = Component & { widget: WidgetSpec }
 
@@ -35,3 +36,4 @@ registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent)
 registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent)
 registry.widgets.push(WidgetCampaign as unknown as WidgetComponent)
 registry.widgets.push(WidgetPlaytime as unknown as WidgetComponent)
+registry.widgets.push(WidgetDeaths as unknown as WidgetComponent)

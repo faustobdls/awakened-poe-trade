@@ -1,13 +1,14 @@
 <template>
-  <Widget :config="config" move-handles="center" :inline-edit="false" :hideable="false">
-    <div class="widget-default-style p-2" style="width: 24rem; max-height: 60vh; overflow-y: auto; background: rgba(10, 10, 10, 0.85);">
-      <div v-if="loadError" class="text-red-400">Campaign guide: {{ loadError }}</div>
-      <div v-else-if="!route || !currentVisit" class="text-gray-400">Loading campaign guide...</div>
+  <Widget v-if="settings.enabled" :config="config" move-handles="center" :inline-edit="false" :hideable="false">
+    <div class="widget-default-style p-2"
+      :style="{ width: '24rem', maxHeight: '60vh', overflowY: 'auto', background: 'rgba(10, 10, 10, 0.85)', zoom: settings.scale }">
+      <div v-if="loadError" class="text-red-400">{{ ui('campaign_guide', 'Campaign guide') }}: {{ loadError }}</div>
+      <div v-else-if="!route || !currentVisit" class="text-gray-400">{{ ui('loading', 'Loading campaign guide...') }}</div>
       <template v-else>
         <div class="text-gray-100 font-bold leading-5">
           <span class="text-gray-500">{{ currentSection }} &middot;</span> {{ areaLabel(currentVisit.area) }}
         </div>
-        <div v-if="elsewhere" class="text-gray-500 text-sm leading-4">now in: {{ elsewhere }}</div>
+        <div v-if="elsewhere" class="text-gray-500 text-sm leading-4">{{ ui('now_in', 'now in:') }} {{ elsewhere }}</div>
 
         <ol class="mt-1">
           <li v-for="(stepIndex, n) in currentVisit.steps" :key="stepIndex"
@@ -26,18 +27,18 @@
           </li>
         </ol>
 
-        <div v-if="nextVisit" class="text-gray-500 text-sm">Next: {{ areaLabel(nextVisit.area) }}</div>
+        <div v-if="nextVisit" class="text-gray-500 text-sm">{{ ui('next', 'Next:') }} {{ areaLabel(nextVisit.area) }}</div>
 
         <div class="mt-1 flex items-center justify-between text-sm text-gray-500">
           <span>
-            <button class="hover:text-gray-300 px-1" title="Previous part of the route" @click="moveCursor(-1)">&#9664;</button>
+            <button class="hover:text-gray-300 px-1" :title="ui('prev_title', 'Previous part of the route')" @click="moveCursor(-1)">&#9664;</button>
             <span class="font-mono">{{ cursor + 1 }}/{{ route.visits.length }}</span>
-            <button class="hover:text-gray-300 px-1" title="Next part of the route" @click="moveCursor(1)">&#9654;</button>
+            <button class="hover:text-gray-300 px-1" :title="ui('next_title', 'Next part of the route')" @click="moveCursor(1)">&#9654;</button>
           </span>
-          <label class="cursor-pointer hover:text-gray-300" title="Include the steps meant for the first days of a league">
-            <input type="checkbox" v-model="leagueStart" class="align-middle"> league start
+          <label class="cursor-pointer hover:text-gray-300" :title="ui('league_start_title', 'Include the steps meant for the first days of a league')">
+            <input type="checkbox" v-model="leagueStart" class="align-middle"> {{ ui('league_start', 'league start') }}
           </label>
-          <button class="hover:text-gray-300" title="Back to the beginning" @click="resetProgress">reset</button>
+          <button class="hover:text-gray-300" :title="ui('reset_title', 'Back to the beginning')" @click="resetProgress">{{ ui('reset', 'reset') }}</button>
         </div>
         <div class="text-gray-600 text-xs text-right" :title="'Route data: exile-leveling (MIT), served from our routes/ folder'">
           {{ dataSource }}
@@ -49,6 +50,7 @@
 
 <script lang="ts">
 import { defineComponent, h, type PropType } from 'vue'
+import { term } from './helper-i18n'
 import type { WidgetSpec, Widget as WidgetConfig, Anchor } from '../overlay/interfaces'
 import type { Segment } from './route-parser'
 
@@ -77,7 +79,9 @@ const SegmentText = defineComponent({
         item: 'text-yellow-200',
         keyword: 'text-gray-300 font-bold'
       }[kind]
-      return h('span', { class: cls }, text)
+      // Only instructions are translated, never names (zones, bosses, quests, items).
+      const shown = (kind === 'text' || kind === 'keyword') ? term(text) : text
+      return h('span', { class: cls }, shown)
     }
   }
 })
@@ -117,6 +121,8 @@ import {
   initCampaign, moveCursor, toggleTick, resetProgress
 } from './campaign-state'
 import { currentAreaId, currentZone } from './zone-tracker'
+import { addonConfig } from '../addon/addon-access'
+import { startHelperLanguage, ui } from './helper-i18n'
 
 const props = defineProps<{ config: CampaignWidget }>()
 
@@ -129,6 +135,9 @@ if (props.config.anchor.pos === 'tl' && props.config.anchor.x === 1 && props.con
 }
 
 initCampaign()
+startHelperLanguage()
+
+const settings = computed(() => addonConfig().campaign)
 
 function areaLabel (id: string) {
   return route.value?.areas[id]?.name ?? id

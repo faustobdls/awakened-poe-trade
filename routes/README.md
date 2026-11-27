@@ -39,3 +39,13 @@ node routes/scripts/sync-upstream.mjs
 ```
 
 Commit the result. The app picks it up from the remote on its next refresh.
+
+## Helper translation (`i18n/`)
+
+`i18n/<lang>.json` translates the helper's INSTRUCTIONS (the connecting phrases, the hints and the widget's own labels). Names of zones, bosses, quests and items are deliberately left alone: they have to match what the game client shows.
+
+- `terms`: English text piece (as it appears between `{fragments}` in the route, trimmed) -> translation.
+- `ui`: the widget's labels.
+- Anything missing falls back to English, so a partial translation is safe.
+- The app downloads it from this folder (same remote/local flag as the route) through `/campaign/i18n?lang=<lang>`.
+- After a route sync, `node routes/scripts/check-i18n.mjs pt-BR` lists the pieces that are not translated yet.

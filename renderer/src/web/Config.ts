@@ -7,6 +7,7 @@ import type { StashSearchWidget } from './stash-search/widget'
 import type { ItemCheckWidget } from './item-check/widget'
 import type { ItemSearchWidget } from './item-search/widget'
 import { registry as widgetRegistry } from './overlay/widget-registry.js'
+import { type AddonConfig, defaultAddonConfig, ensureAddonConfig } from './addon/addon-config'
 
 const _config = shallowRef<Config | null>(null)
 let _lastSavedConfig: Config | null = null
@@ -120,6 +121,7 @@ export interface Config {
   widgets: widget.Widget[]
   fontSize: number
   showAttachNotification: boolean
+  addon: AddonConfig
 }
 
 export const defaultConfig = (): Config => ({
@@ -164,6 +166,7 @@ export const defaultConfig = (): Config => ({
   realm: 'pc-ggg',
   useIntlSite: false,
   fontSize: 16,
+  addon: defaultAddonConfig(),
   widgets: widgetRegistry.widgets.reduce<widget.Widget[]>((widgets, { widget }) => {
     const res: widget.Widget[] = []
     if (widget.instances === 'single') {
@@ -440,7 +443,7 @@ function upgradeConfig (_config: Config): Config {
   // Addon widgets: idempotent, independent of configVersion so upstream
   // version bumps never collide with ours. Existing users' saved configs
   // don't get new default widgets otherwise.
-  for (const type of ['campaign', 'playtime']) {
+  for (const type of ['campaign', 'playtime', 'deaths']) {
     if (!config.widgets.some(w => w.wmType === type)) {
       config.widgets.push({
         ...defaultConfig().widgets.find(w => w.wmType === type)!,
@@ -448,6 +451,8 @@ function upgradeConfig (_config: Config): Config {
       })
     }
   }
+
+  ensureAddonConfig(config as { addon?: Partial<AddonConfig> })
 
   return config as unknown as Config
 }

@@ -59,6 +59,7 @@ import AppTitleBar from '@/web/ui/AppTitlebar.vue'
 import SettingsHotkeys from './hotkeys.vue'
 import SettingsChat from './chat.vue'
 import SettingsGeneral from './general.vue'
+import SettingsAddon from './addon.vue'
 import SettingsAbout from './about.vue'
 import SettingsPricecheck from '../price-check/settings-price-check.vue'
 import SettingsItemcheck from '../item-check/settings-item-check.vue'
@@ -212,7 +213,7 @@ function menuByType (type?: string) {
     default:
       return [
         [SettingsHotkeys, SettingsChat],
-        [SettingsGeneral],
+        [SettingsGeneral, SettingsAddon],
         [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
         [SettingsDebug, SettingsAbout]
       ]
