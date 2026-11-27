@@ -6,6 +6,7 @@ import type * as widget from "./overlay/widgets";
 import type { StashSearchWidget } from "./stash-search/widget";
 import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
+import { type AddonConfig, defaultAddonConfig, ensureAddonConfig } from "./addon/addon-config";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
 
@@ -154,6 +155,7 @@ export interface Config {
   alphas: Array<"library">;
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
+  addon: AddonConfig;
 }
 
 export const defaultConfig = (): Config => ({
@@ -230,6 +232,7 @@ export const defaultConfig = (): Config => ({
   alphas: [],
   tipsFrequency: TipsFrequency.Normal,
   readClientLog: false, // default to false, opt-in only
+  addon: defaultAddonConfig(),
 });
 
 function upgradeConfig(_config: Config): Config {
@@ -685,6 +688,18 @@ function upgradeConfig(_config: Config): Config {
     config.configVersion = 35;
   }
   /* eslint-enable */
+
+  // Addon widgets: idempotent and independent of configVersion, so upstream
+  // version bumps never collide with ours.
+  for (const type of ["playtime", "deaths"]) {
+    if (!config.widgets.some((w) => w.wmType === type)) {
+      config.widgets.push({
+        ...defaultConfig().widgets.find((w) => w.wmType === type)!,
+        wmId: Math.max(0, ...config.widgets.map((_) => _.wmId)) + 1,
+      });
+    }
+  }
+  ensureAddonConfig(config as { addon?: Partial<AddonConfig> });
 
   return config as unknown as Config;
 }

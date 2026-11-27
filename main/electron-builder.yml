@@ -1,6 +1,12 @@
+# Fork build: separate app id/name so it installs next to the original, and the
+# updater looks at our fork (not upstream), so it is never replaced by the
+# upstream build, which lacks our additions.
+appId: "com.faustobdls.exiled-exchange-2-addon"
 publish:
-  - "github"
-productName: "Exiled Exchange 2"
+  - provider: "github"
+    owner: "faustobdls"
+    repo: "awakened-poe-trade"
+productName: "Exiled Exchange 2 Addon"
 npmRebuild: false
 files:
   - "package.json"

@@ -71,6 +71,8 @@ import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { Widget, WidgetManager } from "./interfaces";
 import { registry } from "./widget-registry.js";
+import { handlePlaytimeLine } from "@/web/playtime/playtime-state";
+import { handleDeathLine } from "@/web/deaths/deaths-state";
 import { AppConfig, saveConfig, pushHostConfig } from "@/web/Config";
 import LoadingAnimation from "./LoadingAnimation.vue";
 // ---
@@ -162,7 +164,10 @@ export default defineComponent({
       if (processing) return;
       processing = true;
       while (lineQueue.length) {
-        handleLine(lineQueue.shift()!);
+        const line = lineQueue.shift()!;
+        handleLine(line);
+        handlePlaytimeLine(line);
+        handleDeathLine(line);
       }
       processing = false;
     }

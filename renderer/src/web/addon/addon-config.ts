@@ -1,0 +1,43 @@
+// Addon settings (play time, death counter). The campaign guide is not ported to PoE 2 yet.
+// Lives under `config.addon` so it never collides with upstream config keys.
+
+// UI language: 'game' follows the game language chosen in the General tab.
+export type UiLanguage = "game" | "en" | "pt-BR";
+
+export interface AddonConfig {
+  uiLanguage: UiLanguage;
+  playtime: { enabled: boolean; scale: number; showAge: boolean };
+  deaths: { enabled: boolean; scale: number; character: string };
+}
+
+export const defaultAddonConfig = (): AddonConfig => ({
+  uiLanguage: "game",
+  playtime: { enabled: true, scale: 1, showAge: true },
+  deaths: { enabled: true, scale: 1, character: "" },
+});
+
+export const SCALE_MIN = 0.6;
+export const SCALE_MAX = 2;
+
+export function clampScale(value: unknown): number {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.min(SCALE_MAX, Math.max(SCALE_MIN, n)) : 1;
+}
+
+// Fills in anything missing (new settings added in later versions, or a
+// config saved before this addon existed) without touching what is set.
+export function ensureAddonConfig(config: {
+  addon?: Partial<AddonConfig>;
+}): AddonConfig {
+  const defaults = defaultAddonConfig();
+  const saved = config.addon ?? {};
+  const merged: AddonConfig = {
+    uiLanguage: saved.uiLanguage ?? defaults.uiLanguage,
+    playtime: { ...defaults.playtime, ...saved.playtime },
+    deaths: { ...defaults.deaths, ...saved.deaths },
+  };
+  merged.playtime.scale = clampScale(merged.playtime.scale);
+  merged.deaths.scale = clampScale(merged.deaths.scale);
+  config.addon = merged;
+  return merged;
+}

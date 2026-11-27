@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { Headers } from "node-fetch"; // Assuming you are using node-fetch
 import { Config, TipsFrequency } from "@/web/Config";
+import { defaultAddonConfig } from "@/web/addon/addon-config";
 
 vi.mock("@/web/Config", async () => {
   return {
@@ -136,6 +137,7 @@ export const defaultConfigMock = (overrides: Partial<Config> = {}) => {
     accountName: "TestAccount",
     stashScroll: false,
     language: "en", // Default language
+    addon: defaultAddonConfig(),
     preferredTradeSite: "default",
     realm: "pc-ggg",
     widgets: [
