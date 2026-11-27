@@ -7,7 +7,10 @@ import {
   nextZone,
   ACT_ORDER,
 } from "@/web/campaign/poe2-areas";
-import { ensureAddonConfig } from "@/web/addon/addon-config";
+import {
+  addonNeedsClientLog,
+  ensureAddonConfig,
+} from "@/web/addon/addon-config";
 
 const PREFIX = "2026/11/01 10:00:00 123456 abcd1234 [INFO Client 1234] ";
 
@@ -66,5 +69,16 @@ describe("addon: config", () => {
     expect(result.deaths.enabled).toBe(false);
     expect(result.campaign.enabled).toBe(true);
     expect(result.playtime.scale).toBe(1);
+  });
+});
+
+describe("addon: game log access", () => {
+  it("asks the host to read the log while any widget is enabled", () => {
+    const cfg = ensureAddonConfig({} as never);
+    expect(addonNeedsClientLog(cfg)).toBe(true);
+    cfg.campaign.enabled = false;
+    cfg.playtime.enabled = false;
+    cfg.deaths.enabled = false;
+    expect(addonNeedsClientLog(cfg)).toBe(false);
   });
 });

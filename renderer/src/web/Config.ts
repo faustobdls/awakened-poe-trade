@@ -6,7 +6,12 @@ import type * as widget from "./overlay/widgets";
 import type { StashSearchWidget } from "./stash-search/widget";
 import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
-import { type AddonConfig, defaultAddonConfig, ensureAddonConfig } from "./addon/addon-config";
+import {
+  type AddonConfig,
+  addonNeedsClientLog,
+  defaultAddonConfig,
+  ensureAddonConfig,
+} from "./addon/addon-config";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
 
@@ -849,7 +854,7 @@ function getConfigForHost(): HostConfig {
     logKeys: config.logKeys,
     windowTitle: config.windowTitle,
     language: config.language,
-    readClientLog: config.readClientLog,
+    readClientLog: config.readClientLog || addonNeedsClientLog(config.addon),
     libraryAlpha: config.enableAlphas && config.alphas.includes("library"),
     libraryOutputPath: library.libraryOutputPath,
     initialDelay: priceCheck.initialDelay,

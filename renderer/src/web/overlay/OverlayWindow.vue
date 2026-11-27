@@ -165,9 +165,19 @@ export default defineComponent({
       processing = true;
       while (lineQueue.length) {
         const line = lineQueue.shift()!;
-        handleLine(line);
-        handlePlaytimeLine(line);
-        handleDeathLine(line);
+        // Each tracker is isolated: one failing on an odd line must not stop the
+        // others, nor leave the queue stuck.
+        for (const handler of [
+          handleLine,
+          handlePlaytimeLine,
+          handleDeathLine,
+        ]) {
+          try {
+            handler(line);
+          } catch (e) {
+            console.error(e);
+          }
+        }
       }
       processing = false;
     }

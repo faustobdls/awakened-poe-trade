@@ -45,3 +45,11 @@ export function ensureAddonConfig(config: {
   config.addon = merged;
   return merged;
 }
+
+// The addon widgets work from the game log (Client.txt). Exiled Exchange 2 only reads it
+// when "Read client log" is on, so the host reads it too whenever any widget is enabled.
+export function addonNeedsClientLog(addon: AddonConfig): boolean {
+  return (
+    addon.campaign.enabled || addon.playtime.enabled || addon.deaths.enabled
+  );
+}

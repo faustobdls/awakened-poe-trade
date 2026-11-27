@@ -14,14 +14,15 @@ Everything is kept in separate folders (`renderer/src/web/addon`, `playtime`, `d
 |------|------|
 | `renderer/src/web/Config.ts` | `addon` config key, creation of missing widgets, `ensureAddonConfig` |
 | `renderer/src/web/overlay/widget-registry.ts` | registers the three widgets |
-| `renderer/src/web/overlay/OverlayWindow.vue` | feeds each log line to the two trackers |
+| `renderer/src/web/overlay/OverlayWindow.vue` | feeds each log line to the trackers, each isolated by try/catch |
 | `renderer/src/web/settings/SettingsWindow.vue` | adds the Counters tab |
+| `main/src/host-files/GameLogWatcher.ts` | picks the newest log when several installs exist |
 | `renderer/specs/vitest.setup.ts` | `addon` in the config mock |
 | `main/electron-builder.yml` | own app id/name, updater points at this fork |
 
-**Requires** "Read client log" in the General tab (Exiled Exchange 2 only reads
-`Client.txt` when that is on).
-
+**Log:** the widgets read `Client.txt`. Exiled Exchange 2 only does that when "Read client log" is on,
+so the host reads it whenever one of our widgets is enabled (`addonNeedsClientLog`). With several
+installs (Steam + standalone) the newest `Client.txt` is used (`main/src/host-files/addon-utils.ts`).
 See `CREDITS.md` and the plan in the PoE 1 branch (`docs/UNIFIED-PLAN.md`).
 Upstream contribution policy (`AI_POLICY.md`) asks for no agent-written code; this
 work stays in this fork and is not meant for upstream pull requests.

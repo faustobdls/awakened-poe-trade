@@ -2,6 +2,7 @@ import { promises as fs, watchFile, unwatchFile } from "fs";
 import path from "path";
 import { app } from "electron";
 import { guessFileLocation } from "./utils";
+import { guessNewestFile } from "./addon-utils";
 import { ServerEvents } from "../server";
 import { Logger } from "../RemoteLogger";
 import { FileWriter } from "./FileWriter";
@@ -91,7 +92,10 @@ export class GameLogWatcher {
     }
 
     if (!logFile.length) {
-      const guessedPath = await guessFileLocation(POSSIBLE_PATH);
+      // Addon: with several installs, take the newest instead of giving up.
+      const guessedPath =
+        (await guessFileLocation(POSSIBLE_PATH)) ??
+        (await guessNewestFile(POSSIBLE_PATH));
       if (guessedPath) {
         logFile = guessedPath;
       } else {

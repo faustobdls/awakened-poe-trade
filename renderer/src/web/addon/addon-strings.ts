@@ -39,7 +39,7 @@ const EN = {
   "settings.character_hint":
     "Whose deaths are counted. Automatic uses the first character seen in the game log; set the name if you play in a party.",
   "settings.log_warning":
-    'These counters read the game log. Turn on "Read client log" in the General tab, otherwise nothing is counted.',
+    "These widgets read the game log (Client.txt) on this computer. Nothing is sent anywhere.",
 } as const;
 
 type Key = keyof typeof EN;
@@ -80,7 +80,7 @@ const PT_BR: Record<Key, string> = {
   "settings.character_hint":
     "De quem as mortes são contadas. O automático usa o primeiro personagem visto no log do jogo; informe o nome se você joga em grupo.",
   "settings.log_warning":
-    'Estes contadores leem o log do jogo. Ative "Ler o log do cliente" na aba Geral, senão nada é contado.',
+    "Estes widgets leem o log do jogo (Client.txt) neste computador. Nada é enviado para fora.",
 };
 
 /** Addon text in the chosen language (English if missing). */
