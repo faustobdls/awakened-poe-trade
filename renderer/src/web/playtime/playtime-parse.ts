@@ -10,7 +10,7 @@ const PLAYED_RE = /\] : You have played for (?<time>.+?)\.\s*$/
 const AGE_RE = /\] : Your character was created (?<time>.+?) ago\.\s*$/
 // "Async connecting to sao.login.pathofexile.com:20492": written when the game starts and
 // every time it goes back to the character selection screen.
-const LOGIN_SERVER_RE = /\] Async connecting to [a-z0-9.-]*login\.pathofexile\.com/i
+const LOGIN_SERVER_RE = /\] Async connecting to [a-z0-9.-]*login\.pathofexile2?\.com/i
 const AREA_GENERATED_RE = /\] Generating level \d+ area "/
 
 const UNIT_SECONDS: Record<string, number> = {

@@ -19,6 +19,10 @@ See [DEVELOPING.md](./DEVELOPING.md)
 
 ### Acknowledgments
 
+This fork adds a campaign guide, playtime, death counter and pt-BR support.
+Full credits to the projects it is based on (Awakened PoE Trade, exile-leveling,
+Exiled Exchange 2 and others) are in [CREDITS.md](./CREDITS.md).
+
 - [libuiohook](https://github.com/kwhat/libuiohook)
 - [RePoE](https://github.com/brather1ng/RePoE)
 - [poeprices.info](https://www.poeprices.info/)
