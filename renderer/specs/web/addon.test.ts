@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { parsePlaytimeLine } from "@/web/playtime/playtime-parse";
+import { parseDeathLine } from "@/web/deaths/deaths-parse";
+import {
+  actZones,
+  findArea,
+  nextZone,
+  ACT_ORDER,
+} from "@/web/campaign/poe2-areas";
+import { ensureAddonConfig } from "@/web/addon/addon-config";
+
+const PREFIX = "2026/11/01 10:00:00 123456 abcd1234 [INFO Client 1234] ";
+
+describe("addon: PoE 2 log lines", () => {
+  it("reads /played", () => {
+    expect(
+      parsePlaytimeLine(`${PREFIX}: You have played for 1 hour, 2 minutes.`),
+    ).toMatchObject({ type: "played", seconds: 3720 });
+  });
+
+  it("detects the PoE 2 login server (session boundary)", () => {
+    expect(
+      parsePlaytimeLine(
+        `${PREFIX}Async connecting to sao.login.pathofexile2.com:20481`,
+      ),
+    ).toMatchObject({ type: "logout" });
+  });
+
+  it("counts deaths and level-ups, ignores chat", () => {
+    expect(parseDeathLine(`${PREFIX}: Hero has been slain.`)).toMatchObject({
+      type: "death",
+      name: "Hero",
+    });
+    expect(
+      parseDeathLine(`${PREFIX}: Hero (Witch) is now level 12`),
+    ).toMatchObject({ type: "level", level: 12 });
+    expect(parseDeathLine(`${PREFIX}# Someone: Hero has been slain.`)).toBe(
+      null,
+    );
+  });
+});
+
+describe("addon: PoE 2 campaign data", () => {
+  it("finds areas by log id, case-insensitive", () => {
+    expect(findArea("g1_2")?.name).toBe("Clearfell");
+    expect(findArea("G3_14")?.name).toBe("Utzaal");
+    expect(findArea("nope")).toBeUndefined();
+  });
+
+  it("orders each act by level and chains into the next act", () => {
+    for (const act of ACT_ORDER) {
+      const levels = actZones(act).map((z) => z.level);
+      expect(levels.length).toBeGreaterThan(3);
+      expect([...levels].sort((a, b) => a - b)).toEqual(levels);
+    }
+    expect(nextZone(findArea("G1_1")!)?.name).toBe("Clearfell");
+    const lastAct1 = actZones(1).at(-1)!;
+    expect(nextZone(lastAct1)?.act).toBe(2);
+  });
+});
+
+describe("addon: config", () => {
+  it("fills in defaults on an old config and keeps what is set", () => {
+    const cfg = { addon: { deaths: { enabled: false } } } as never;
+    const result = ensureAddonConfig(cfg);
+    expect(result.deaths.enabled).toBe(false);
+    expect(result.campaign.enabled).toBe(true);
+    expect(result.playtime.scale).toBe(1);
+  });
+});

@@ -4,6 +4,16 @@ import { effectiveUiLanguage } from "./addon-access";
 // Kept apart from the upstream i18n files so merging upstream never conflicts.
 
 const EN = {
+  "campaign.name": "Campaign guide",
+  "campaign.level": "lvl",
+  "campaign.next": "Next:",
+  "campaign.exits": "Leads to",
+  "campaign.boss": "Boss",
+  "campaign.waypoint": "Waypoint",
+  "campaign.waiting": "enter a campaign zone to start",
+  "campaign.reset": "reset",
+  "campaign.reset_hint": "Forget the visited zones",
+  "settings.show_list": "Show the zone list of the act",
   "playtime.name": "Play time",
   "playtime.played": "played",
   "playtime.age": "age",
@@ -35,6 +45,16 @@ const EN = {
 type Key = keyof typeof EN;
 
 const PT_BR: Record<Key, string> = {
+  "campaign.name": "Guia da campanha",
+  "campaign.level": "nív",
+  "campaign.next": "Próxima:",
+  "campaign.exits": "Leva a",
+  "campaign.boss": "Chefe",
+  "campaign.waypoint": "Waypoint",
+  "campaign.waiting": "entre em uma zona da campanha para começar",
+  "campaign.reset": "zerar",
+  "campaign.reset_hint": "Esquecer as zonas visitadas",
+  "settings.show_list": "Mostrar a lista de zonas do ato",
   "playtime.name": "Tempo de jogo",
   "playtime.played": "jogado",
   "playtime.age": "idade",

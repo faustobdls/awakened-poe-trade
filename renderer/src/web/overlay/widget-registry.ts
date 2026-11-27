@@ -12,6 +12,7 @@ import WidgetSettings from "../settings/SettingsWindow.vue";
 import WidgetXpTracker from "../leveling/WidgetXpTracker.vue";
 import WidgetNotepad from "../notepad/WidgetNotepad.vue";
 import WidgetLibrary from "../library/WidgetLibrary.vue";
+import WidgetCampaign from "../campaign/WidgetCampaign.vue";
 import WidgetPlaytime from "../playtime/WidgetPlaytime.vue";
 import WidgetDeaths from "../deaths/WidgetDeaths.vue";
 
@@ -39,6 +40,7 @@ registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent);
 registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent);
 registry.widgets.push(WidgetNotepad as unknown as WidgetComponent);
 registry.widgets.push(WidgetLibrary as unknown as WidgetComponent);
-// Addon (play time, death counter)
+// Addon (campaign guide, play time, death counter)
+registry.widgets.push(WidgetCampaign as unknown as WidgetComponent);
 registry.widgets.push(WidgetPlaytime as unknown as WidgetComponent);
 registry.widgets.push(WidgetDeaths as unknown as WidgetComponent);

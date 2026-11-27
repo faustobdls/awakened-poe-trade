@@ -2,9 +2,10 @@
 
 This branch (`poe2`) adds, on top of Exiled Exchange 2 (MIT, Kvan7 and contributors):
 
+- **Campaign guide** widget (PoE 2 acts 1-4 and Interlude): current zone, next zone, zone list of the act with visited ticks. Zone names, levels and links come from game data (`tools/build-poe2-areas.mjs` -> `renderer/src/web/campaign/poe2-areas.json`); the game log only gives the area id. There is no step-by-step text yet (no source with a compatible license).
 - **Play time** widget (`/played`, `/age` answers from the game log)
 - **Death counter** widget
-- A settings tab **Counters** (on/off, size, language: English / pt-BR)
+- A settings tab **Counters** (on/off, size, language: English / pt-BR); zone tracking itself reuses Exiled Exchange 2's own `useClientLog`
 
 Everything is kept in separate folders (`renderer/src/web/addon`, `playtime`, `deaths`,
 `settings/addon.vue`) and hooked in through a few small edits:
@@ -12,7 +13,7 @@ Everything is kept in separate folders (`renderer/src/web/addon`, `playtime`, `d
 | File | Hook |
 |------|------|
 | `renderer/src/web/Config.ts` | `addon` config key, creation of missing widgets, `ensureAddonConfig` |
-| `renderer/src/web/overlay/widget-registry.ts` | registers the two widgets |
+| `renderer/src/web/overlay/widget-registry.ts` | registers the three widgets |
 | `renderer/src/web/overlay/OverlayWindow.vue` | feeds each log line to the two trackers |
 | `renderer/src/web/settings/SettingsWindow.vue` | adds the Counters tab |
 | `renderer/specs/vitest.setup.ts` | `addon` in the config mock |

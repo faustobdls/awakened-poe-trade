@@ -13,6 +13,7 @@ game's own `Client.txt` log, like the projects below.
 | [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) | Alexander Drozdov (SnosMe) | Base application: Electron main process, Vue renderer, widget system, overlay, settings, `Client.txt` watcher. This repository is a fork of it. |
 | [exile-leveling](https://github.com/HeartofPhos/exile-leveling) | HeartofPhos | Source of the Path of Exile 1 campaign route (`routes/upstream`, copied unchanged with its MIT license). Pinned commit in `routes/upstream/SOURCE.txt`. |
 | [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) | Kvan7 and contributors | Base for the Path of Exile 2 side (a fork of Awakened PoE Trade for PoE 2). Its layout and approach guide the PoE 2 port. |
+| [RePoE (PoE 2 fork)](https://github.com/repoe-fork) | RePoE-fork contributors | `world_areas.json` (PoE 2 area ids, names, levels, links) used to build the PoE 2 campaign data. Repository license not stated; only factual game data is kept. |
 
 ## Projects studied as reference (MIT, no code copied unless stated)
 

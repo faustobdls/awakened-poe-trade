@@ -691,7 +691,7 @@ function upgradeConfig(_config: Config): Config {
 
   // Addon widgets: idempotent and independent of configVersion, so upstream
   // version bumps never collide with ours.
-  for (const type of ["playtime", "deaths"]) {
+  for (const type of ["campaign", "playtime", "deaths"]) {
     if (!config.widgets.some((w) => w.wmType === type)) {
       config.widgets.push({
         ...defaultConfig().widgets.find((w) => w.wmType === type)!,

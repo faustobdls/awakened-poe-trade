@@ -14,6 +14,30 @@
 
     <hr class="mb-4 mx-8 border-gray-700" />
 
+    <div class="mb-1 font-bold">{{ t("campaign.name") }}</div>
+    <ui-checkbox class="mb-2" v-model="addon.campaign.enabled">{{
+      t("settings.enabled")
+    }}</ui-checkbox>
+    <template v-if="addon.campaign.enabled">
+      <ui-checkbox class="mb-2" v-model="addon.campaign.showList">{{
+        t("settings.show_list")
+      }}</ui-checkbox>
+      <div class="mb-4">
+        <div class="mb-1">
+          {{ t("settings.size") }}: {{ percent(addon.campaign.scale) }}
+        </div>
+        <input
+          type="range"
+          :min="SCALE_MIN"
+          :max="SCALE_MAX"
+          step="0.05"
+          v-model.number="addon.campaign.scale"
+          class="w-48"
+        />
+      </div>
+    </template>
+    <div v-else class="mb-4" />
+
     <div class="mb-1 font-bold">{{ t("playtime.name") }}</div>
     <ui-checkbox class="mb-2" v-model="addon.playtime.enabled">{{
       t("settings.enabled")

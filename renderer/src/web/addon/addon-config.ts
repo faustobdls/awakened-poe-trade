@@ -1,4 +1,4 @@
-// Addon settings (play time, death counter). The campaign guide is not ported to PoE 2 yet.
+// Addon settings (campaign guide, play time, death counter).
 // Lives under `config.addon` so it never collides with upstream config keys.
 
 // UI language: 'game' follows the game language chosen in the General tab.
@@ -6,12 +6,14 @@ export type UiLanguage = "game" | "en" | "pt-BR";
 
 export interface AddonConfig {
   uiLanguage: UiLanguage;
+  campaign: { enabled: boolean; scale: number; showList: boolean };
   playtime: { enabled: boolean; scale: number; showAge: boolean };
   deaths: { enabled: boolean; scale: number; character: string };
 }
 
 export const defaultAddonConfig = (): AddonConfig => ({
   uiLanguage: "game",
+  campaign: { enabled: true, scale: 1, showList: true },
   playtime: { enabled: true, scale: 1, showAge: true },
   deaths: { enabled: true, scale: 1, character: "" },
 });
@@ -33,9 +35,11 @@ export function ensureAddonConfig(config: {
   const saved = config.addon ?? {};
   const merged: AddonConfig = {
     uiLanguage: saved.uiLanguage ?? defaults.uiLanguage,
+    campaign: { ...defaults.campaign, ...saved.campaign },
     playtime: { ...defaults.playtime, ...saved.playtime },
     deaths: { ...defaults.deaths, ...saved.deaths },
   };
+  merged.campaign.scale = clampScale(merged.campaign.scale);
   merged.playtime.scale = clampScale(merged.playtime.scale);
   merged.deaths.scale = clampScale(merged.deaths.scale);
   config.addon = merged;
