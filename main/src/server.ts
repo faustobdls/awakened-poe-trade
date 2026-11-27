@@ -8,6 +8,7 @@ import { app } from 'electron'
 import { IpcEvent, IpcEventPayload, HostState } from '../../ipc/types'
 import { ConfigStore } from './host-files/ConfigStore'
 import { addFileUploadRoutes } from './host-files/file-uploads'
+import { addCampaignRoutes } from './campaign/CampaignData'
 import type { AppUpdater } from './AppUpdater'
 import type { Logger } from './RemoteLogger'
 
@@ -16,10 +17,11 @@ const websocketServer = new WebSocketServer({ noServer: true })
 let lastActiveClient: WebSocket
 
 addFileUploadRoutes(server)
+addCampaignRoutes(server)
 
 if (!process.env.VITE_DEV_SERVER_URL) {
   server.addListener('request', (req, res) => {
-    if (req.url?.startsWith('/config') || req.url?.startsWith('/uploads') || req.url?.startsWith('/proxy')) return
+    if (req.url?.startsWith('/config') || req.url?.startsWith('/uploads') || req.url?.startsWith('/proxy') || req.url?.startsWith('/campaign')) return
 
     const filePath = (req.url === '/') ? '/index.html' : req.url!
     switch (path.extname(filePath)) {

@@ -1,7 +1,7 @@
 import { promises as fs, watchFile, unwatchFile } from 'fs'
 import path from 'path'
 import { app } from 'electron'
-import { guessFileLocation } from './utils'
+import { guessMostRecentFile } from './addon-utils'
 import { ServerEvents } from '../server'
 import { Logger } from '../RemoteLogger'
 
@@ -45,7 +45,7 @@ export class GameLogWatcher {
     }
 
     if (!logFile.length) {
-      const guessedPath = await guessFileLocation(POSSIBLE_PATH)
+      const guessedPath = await guessMostRecentFile(POSSIBLE_PATH)
       if (guessedPath != null) {
         logFile = guessedPath
       } else {

@@ -282,6 +282,12 @@
   "image_strip": {
     "name": "Image strip"
   },
+  "campaign": {
+    "name": "Campaign guide"
+  },
+  "playtime": {
+    "name": "Play time"
+  },
   "item_search": {
     "name": "Item search",
     "input": "Search by name\u2026",

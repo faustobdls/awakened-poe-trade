@@ -9,6 +9,8 @@ import WidgetImageStrip from './WidgetImageStrip.vue'
 import WidgetDelveGrid from './WidgetDelveGrid.vue'
 import WidgetItemSearch from '../item-search/WidgetItemSearch.vue'
 import WidgetSettings from '../settings/SettingsWindow.vue'
+import WidgetCampaign from '../campaign/WidgetCampaign.vue'
+import WidgetPlaytime from '../playtime/WidgetPlaytime.vue'
 
 type WidgetComponent = Component & { widget: WidgetSpec }
 
@@ -31,3 +33,5 @@ registry.widgets.push(PriceCheckWindow as unknown as WidgetComponent)
 registry.widgets.push(WidgetItemCheck as unknown as WidgetComponent)
 registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent)
 registry.widgets.push(WidgetDelveGrid as unknown as WidgetComponent)
+registry.widgets.push(WidgetCampaign as unknown as WidgetComponent)
+registry.widgets.push(WidgetPlaytime as unknown as WidgetComponent)

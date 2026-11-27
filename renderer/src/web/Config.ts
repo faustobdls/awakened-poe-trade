@@ -437,6 +437,18 @@ function upgradeConfig (_config: Config): Config {
   }
   /* eslint-enable */
 
+  // Addon widgets: idempotent, independent of configVersion so upstream
+  // version bumps never collide with ours. Existing users' saved configs
+  // don't get new default widgets otherwise.
+  for (const type of ['campaign', 'playtime']) {
+    if (!config.widgets.some(w => w.wmType === type)) {
+      config.widgets.push({
+        ...defaultConfig().widgets.find(w => w.wmType === type)!,
+        wmId: Math.max(0, ...config.widgets.map(_ => _.wmId)) + 1
+      })
+    }
+  }
+
   return config as unknown as Config
 }
 

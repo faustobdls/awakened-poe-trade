@@ -42,6 +42,8 @@ import LoadingAnimation from './LoadingAnimation.vue'
 import { usePoeninja } from '@/web/background/Prices'
 import { useLeagues } from '@/web/background/Leagues'
 import { handleLine } from '@/web/client-log/client-log'
+import { handleZoneLine } from '@/web/campaign/zone-tracker'
+import { handlePlaytimeLine } from '@/web/playtime/playtime-state'
 
 type WMID = Widget['wmId']
 
@@ -115,6 +117,8 @@ export default defineComponent({
     Host.onEvent('MAIN->CLIENT::game-log', (e) => {
       for (const line of e.lines) {
         handleLine(line)
+        handleZoneLine(line)
+        handlePlaytimeLine(line)
       }
     })
 
