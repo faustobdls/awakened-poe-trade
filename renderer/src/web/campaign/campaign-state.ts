@@ -1,6 +1,7 @@
 import { computed, ref, watch } from "vue";
 import { useClientLog } from "@/web/client-log/client-log";
 import { findArea, type Poe2Area } from "./poe2-areas";
+import { noteEvent } from "../addon/addon-debug";
 
 // State of the PoE 2 campaign guide: where the player is (from the game log, through
 // Exiled Exchange 2's own client-log tracking) and which zones were already visited.
@@ -39,6 +40,7 @@ export function startCampaignTracking() {
     zoneName,
     (id) => {
       const area = findArea(id);
+      noteEvent(`zone: ${id} -> ${area ? area.name : "unknown area"}`);
       if (area && !visited.value.has(area.id)) {
         visited.value = new Set(visited.value).add(area.id);
         persist();

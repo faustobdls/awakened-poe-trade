@@ -1,5 +1,6 @@
 import { computed, ref } from "vue";
 import { parsePlaytimeLine } from "./playtime-parse";
+import { noteEvent } from "../addon/addon-debug";
 
 // Addon module: live "time played" and "character age".
 //
@@ -97,6 +98,7 @@ export function handlePlaytimeLine(line: string) {
   const event = parsePlaytimeLine(line);
   if (!event) return;
 
+  noteEvent(`playtime: ${event.type}`);
   const t = Date.now();
   now.value = t;
   switch (event.type) {

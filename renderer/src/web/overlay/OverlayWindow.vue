@@ -73,6 +73,7 @@ import { Widget, WidgetManager } from "./interfaces";
 import { registry } from "./widget-registry.js";
 import { handlePlaytimeLine } from "@/web/playtime/playtime-state";
 import { handleDeathLine } from "@/web/deaths/deaths-state";
+import { noteError, noteLine } from "@/web/addon/addon-debug";
 import { AppConfig, saveConfig, pushHostConfig } from "@/web/Config";
 import LoadingAnimation from "./LoadingAnimation.vue";
 // ---
@@ -165,6 +166,7 @@ export default defineComponent({
       processing = true;
       while (lineQueue.length) {
         const line = lineQueue.shift()!;
+        noteLine(line);
         // Each tracker is isolated: one failing on an odd line must not stop the
         // others, nor leave the queue stuck.
         for (const handler of [
@@ -176,6 +178,7 @@ export default defineComponent({
             handler(line);
           } catch (e) {
             console.error(e);
+            noteError(handler.name || "tracker", e);
           }
         }
       }

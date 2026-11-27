@@ -1,6 +1,7 @@
 import { ref, computed } from "vue";
 import { parseDeathLine } from "./deaths-parse";
 import { addonConfig } from "../addon/addon-access";
+import { noteEvent } from "../addon/addon-debug";
 
 // Death counts per character name, kept in localStorage.
 // Whose deaths count: the character name set in the settings or, when that is
@@ -55,6 +56,9 @@ export function handleDeathLine(line: string) {
   if (!trackedName.value) {
     detectedName.value = event.name;
   }
+  noteEvent(
+    `${event.type}: ${event.name} (tracking ${trackedName.value ?? "nobody"})`,
+  );
   if (event.name !== trackedName.value) return;
 
   const entry =

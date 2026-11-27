@@ -93,6 +93,32 @@
         />
       </div>
     </template>
+
+    <details class="mt-6 text-xs text-gray-400">
+      <summary class="cursor-pointer">Diagnostics</summary>
+      <div class="mt-1">
+        Lines received from the game log: {{ debug.lines }}
+        <span v-if="debug.lines === 0" class="text-red-400">
+          (none: the app is not receiving the log)
+        </span>
+      </div>
+      <div v-if="debug.lastLine" class="break-all">
+        Last line: {{ debug.lastLine }}
+      </div>
+      <div class="mt-1">
+        Zone: {{ zoneName }} / area level {{ areaLevel }} / player level
+        {{ playerLevel }}
+      </div>
+      <div class="mt-1 font-bold">Recognised events</div>
+      <div v-for="e in debug.events" :key="e">{{ e }}</div>
+      <div v-if="!debug.events.length">(nothing yet)</div>
+      <template v-if="debug.errors.length">
+        <div class="mt-1 font-bold text-red-400">Errors</div>
+        <div v-for="e in debug.errors" :key="e" class="text-red-400 break-all">
+          {{ e }}
+        </div>
+      </template>
+    </details>
   </div>
 </template>
 
@@ -102,6 +128,8 @@ import { at } from "@/web/addon/addon-strings";
 import UiCheckbox from "@/web/ui/UiCheckbox.vue";
 import { configProp } from "./utils";
 import { SCALE_MIN, SCALE_MAX } from "@/web/addon/addon-config";
+import { addonDebug } from "@/web/addon/addon-debug";
+import { useClientLog } from "@/web/client-log/client-log";
 
 export default defineComponent({
   name: "Counters",
@@ -109,9 +137,14 @@ export default defineComponent({
   props: configProp(),
   setup(props) {
     const t = at;
+    const { zoneName, areaLevel, playerLevel } = useClientLog();
 
     return {
       t,
+      debug: addonDebug,
+      zoneName,
+      areaLevel,
+      playerLevel,
       addon: computed(() => props.config.addon),
       SCALE_MIN,
       SCALE_MAX,
