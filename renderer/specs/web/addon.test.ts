@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parsePlaytimeLine } from "@/web/playtime/playtime-parse";
-import { parseDeathLine } from "@/web/deaths/deaths-parse";
+import { parsePlaytimeLine } from "@/web/addon-core/src/playtime-parse";
+import { parseDeathLine } from "@/web/addon-core/src/deaths-parse";
 import { VISITS, findVisitIndex } from "@/web/campaign/campaign-route";
 import {
   actZones,
@@ -11,7 +11,7 @@ import {
 import {
   addonNeedsClientLog,
   ensureAddonConfig,
-} from "@/web/addon/addon-config";
+} from "@/web/addon-core/src/config";
 
 const PREFIX = "2026/11/01 10:00:00 123456 abcd1234 [INFO Client 1234] ";
 

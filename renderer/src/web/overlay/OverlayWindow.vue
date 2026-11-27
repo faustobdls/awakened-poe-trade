@@ -71,9 +71,9 @@ import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { Widget, WidgetManager } from "./interfaces";
 import { registry } from "./widget-registry.js";
-import { handlePlaytimeLine } from "@/web/playtime/playtime-state";
-import { handleDeathLine } from "@/web/deaths/deaths-state";
-import { noteError, noteLine } from "@/web/addon/addon-debug";
+import { handlePlaytimeLine } from "@/web/addon-core/src/playtime-state";
+import { handleDeathLine } from "@/web/addon-core/src/deaths-state";
+import { noteError, noteLine } from "@/web/addon-core/src/debug";
 import { AppConfig, saveConfig, pushHostConfig } from "@/web/Config";
 import LoadingAnimation from "./LoadingAnimation.vue";
 // ---

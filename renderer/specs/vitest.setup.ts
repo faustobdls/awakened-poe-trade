@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { Headers } from "node-fetch"; // Assuming you are using node-fetch
 import { Config, TipsFrequency } from "@/web/Config";
-import { defaultAddonConfig } from "@/web/addon/addon-config";
+import { defaultAddonConfig } from "@/web/addon-core/src/config";
 
 vi.mock("@/web/Config", async () => {
   return {

@@ -124,8 +124,8 @@ import { defineComponent, computed } from "vue";
 import { at } from "@/web/addon/addon-strings";
 import UiCheckbox from "@/web/ui/UiCheckbox.vue";
 import { configProp } from "./utils";
-import { SCALE_MIN, SCALE_MAX } from "@/web/addon/addon-config";
-import { addonDebug } from "@/web/addon/addon-debug";
+import { SCALE_MIN, SCALE_MAX } from "@/web/addon-core/src/config";
+import { addonDebug } from "@/web/addon-core/src/debug";
 import { useClientLog } from "@/web/client-log/client-log";
 
 export default defineComponent({

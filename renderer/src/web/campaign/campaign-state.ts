@@ -1,6 +1,6 @@
 import { computed, ref, watch } from "vue";
 import { useClientLog } from "@/web/client-log/client-log";
-import { noteEvent } from "../addon/addon-debug";
+import { noteEvent } from "@/web/addon-core/src/debug";
 import { findArea, type Poe2Area } from "./poe2-areas";
 import { findVisitIndex, VISITS } from "./campaign-route";
 

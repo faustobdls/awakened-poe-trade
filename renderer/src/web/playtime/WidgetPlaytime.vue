@@ -90,14 +90,14 @@ export default {
 import { computed } from "vue";
 import { at } from "../addon/addon-strings";
 import Widget from "../overlay/Widget.vue";
-import { addonConfig } from "../addon/addon-access";
-import { formatClock, formatLong } from "./playtime-parse";
+import { addonConfig } from "@/web/addon-core/src/access";
+import { formatClock, formatLong } from "@/web/addon-core/src/playtime-parse";
 import {
   playedSeconds,
   ageSeconds,
   running,
   startPlaytimeClock,
-} from "./playtime-state";
+} from "@/web/addon-core/src/playtime-state";
 
 defineProps<{ config: PlaytimeWidget }>();
 

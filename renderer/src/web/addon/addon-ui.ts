@@ -1,9 +1,5 @@
 import { AppConfig } from "@/web/Config";
-import type { AddonConfig } from "./addon-config";
-
-export function addonConfig(): AddonConfig {
-  return AppConfig().addon;
-}
+import { addonConfig } from "@/web/addon-core/src/access";
 
 // Language of the addon texts. Exiled Exchange 2 has its own translation
 // system (Crowdin), so the addon keeps a small dictionary of its own

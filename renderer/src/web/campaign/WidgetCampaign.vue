@@ -145,7 +145,7 @@ export default {
 <script setup lang="ts">
 import { computed } from "vue";
 import Widget from "../overlay/Widget.vue";
-import { addonConfig } from "../addon/addon-access";
+import { addonConfig } from "@/web/addon-core/src/access";
 import { at as t } from "../addon/addon-strings";
 import { actLabel, connectionNames } from "./poe2-areas";
 import {

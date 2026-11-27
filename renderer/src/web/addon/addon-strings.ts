@@ -1,4 +1,4 @@
-import { effectiveUiLanguage } from "./addon-access";
+import { effectiveUiLanguage } from "./addon-ui";
 
 // Texts of the addon (play time, death counter, its settings tab).
 // Kept apart from the upstream i18n files so merging upstream never conflicts.

@@ -11,7 +11,7 @@ import {
   addonNeedsClientLog,
   defaultAddonConfig,
   ensureAddonConfig,
-} from "./addon/addon-config";
+} from "@/web/addon-core/src/config";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
 

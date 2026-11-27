@@ -93,13 +93,13 @@ export default {
 import { computed } from "vue";
 import { at } from "../addon/addon-strings";
 import Widget from "../overlay/Widget.vue";
-import { addonConfig } from "../addon/addon-access";
+import { addonConfig } from "@/web/addon-core/src/access";
 import {
   trackedName as name,
   trackedStats as stats,
   addDeath,
   resetDeaths,
-} from "./deaths-state";
+} from "@/web/addon-core/src/deaths-state";
 
 defineProps<{ config: DeathsWidget }>();
 
