@@ -1,6 +1,7 @@
 'use strict'
 
 import { app } from 'electron'
+import './host-files/addon-userdata'
 import { uIOhook } from 'uiohook-napi'
 import os from 'node:os'
 import { startServer, eventPipe, server } from './server'
