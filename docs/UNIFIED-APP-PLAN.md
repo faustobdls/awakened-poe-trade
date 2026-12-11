@@ -85,3 +85,8 @@ Installer (NSIS, one .exe)
 
 Confirm the launcher approach (above) versus the single merged app (not recommended,
 see top). With a yes, work starts at phase 0 and 1.
+
+---
+
+Status: built. The launcher and the release pipeline are in
+[faustobdls/super-poe-tools](https://github.com/faustobdls/super-poe-tools).

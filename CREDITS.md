@@ -46,3 +46,8 @@ upstream code so upstream updates stay easy to merge:
 
 Each upstream keeps its own MIT license: see `LICENSE` (Awakened PoE Trade) and
 `routes/upstream/LICENSE` (exile-leveling). Keep those notices when redistributing.
+
+## Super PoE Tools
+
+The installer that bundles both overlays (PoE 1 and PoE 2) and picks the right one
+automatically lives in [faustobdls/super-poe-tools](https://github.com/faustobdls/super-poe-tools).
