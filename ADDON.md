@@ -28,3 +28,8 @@ Upstream contribution policy (`AI_POLICY.md`) asks for no agent-written code; th
 work stays in this fork and is not meant for upstream pull requests.
 
 Update from upstream: `git fetch ee2 && git merge ee2/master`.
+
+## Super PoE Tools
+
+The installer that bundles both overlays (PoE 1 and PoE 2) and picks the right one
+automatically lives in [faustobdls/super-poe-tools](https://github.com/faustobdls/super-poe-tools).
