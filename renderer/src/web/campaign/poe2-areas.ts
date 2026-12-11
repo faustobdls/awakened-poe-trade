@@ -6,7 +6,7 @@ import data from "./poe2-areas.json";
 export interface Poe2Area {
   id: string;
   name: string;
-  act: number; // 1..4, 6 = Interlude
+  act: number; // 1..6; 0 = Interlude (early access only)
   level: number;
   town: boolean;
   waypoint: boolean;
@@ -22,11 +22,15 @@ export function findArea(id: string): Poe2Area | undefined {
   return BY_ID.get(id.toLowerCase());
 }
 
-/** Acts in play order. */
-export const ACT_ORDER = [1, 2, 3, 4, 6];
+const INTERLUDE = 0;
+
+/** Acts present in the data, in play order (the Interlude came after Act 4). */
+export const ACT_ORDER = [1, 2, 3, 4, INTERLUDE, 5, 6].filter((act) =>
+  ALL.some((a) => a.act === act),
+);
 
 export function actLabel(act: number): string {
-  return act === 6 ? "Interlude" : `Act ${act}`;
+  return act === INTERLUDE ? "Interlude" : `Act ${act}`;
 }
 
 /** Zones of an act (no towns) in the order they are normally played: by area level. */

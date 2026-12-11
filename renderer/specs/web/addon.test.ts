@@ -3,6 +3,7 @@ import { parsePlaytimeLine } from "@/web/addon-core/src/playtime-parse";
 import { parseDeathLine } from "@/web/addon-core/src/deaths-parse";
 import { VISITS, findVisitIndex } from "@/web/campaign/campaign-route";
 import {
+  actLabel,
   actZones,
   findArea,
   nextZone,
@@ -49,6 +50,12 @@ describe("addon: PoE 2 campaign data", () => {
     expect(findArea("g1_2")?.name).toBe("Clearfell");
     expect(findArea("G3_14")?.name).toBe("Utzaal");
     expect(findArea("nope")).toBeUndefined();
+  });
+
+  it("labels the Interlude apart from the numbered acts", () => {
+    expect(actLabel(findArea("P1_1")!.act)).toBe("Interlude");
+    expect(actLabel(findArea("G1_2")!.act)).toBe("Act 1");
+    expect(ACT_ORDER.slice(0, 4)).toEqual([1, 2, 3, 4]);
   });
 
   it("orders each act by level and chains into the next act", () => {
